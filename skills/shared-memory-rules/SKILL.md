@@ -34,17 +34,20 @@ Before the first entry is written, the owners, or the host of the session the st
 ## Protocol
 
 1. Before writing, re-read the store, including the existing entry on the topic, immediately before the write. The store is read before it is written, every time.
+2. Prevent concurrent writes to the same store. Use a storage-level exclusive lock, transaction, or compare-and-swap/version check when the store supports it. Acquire the lock before the final read, verify the version has not changed, write, confirm the write, then release the lock.
+3. If the storage has no reliable locking or atomic version check, appoint one writer at a time and serialize all writes through that writer. Other agents submit proposed entries to the writer; they do not edit the store concurrently. If a single-writer arrangement cannot be maintained, pause writes and ask the owner to choose a safe storage mechanism.
 2. Write each claim with its source attached: who said it, where it came from, and the date it was learned.
 3. Mark the kind of claim plainly: stated by the owner, observed in a document or tool, or inferred by an agent. Inferred claims say what they were inferred from.
 4. Add new information as a new entry or a clearly dated addition. Never silently rewrite an existing entry to say something different.
 5. When new information replaces an old claim, keep the old claim visible with a note that it was replaced, by what, and when. History is part of the record.
 6. When two entries conflict and neither is clearly newer or better sourced, keep both, and add a flag to the Conflicts section at the end of the store. The flag names the two claims, their sources, and the date flagged, and the agent that adds it tells the owner through the owner's normal channel.
-7. Before using a stored claim to act, check its date and source. A claim is stale when a newer claim covers the same point, when its source no longer exists, or when it is older than the limit set in the store header, 30 days if the header sets none. A stale or weakly sourced claim gets verified against the original source first. If it cannot be verified, mark it unverifiable in the store and take it to the owner before acting on it. If an entry an agent is relying on has changed since that agent last read it, the agent re-checks the entry before acting.
-8. Write corrections at the same visibility as the original claim. A quiet correction to a loud error leaves the error in charge.
+8. Before using a stored claim to act, check its date and source. A claim is stale when a newer claim covers the same point, when its source no longer exists, or when it is older than the limit set in the store header, 30 days if the header sets none. A stale or weakly sourced claim gets verified against the original source first. If it cannot be verified, mark it unverifiable in the store and take it to the owner before acting on it. If an entry an agent is relying on has changed since that agent last read it, the agent re-checks the entry before acting.
+9. Write corrections at the same visibility as the original claim. A quiet correction to a loud error leaves the error in charge.
 
 ## Rules
 
 - No silent overwrites. Another agent's entry is evidence, even when it is wrong.
+- A read-before-write habit does not prevent a race condition. Never treat it as a substitute for a lock, transaction, version check, or enforced single-writer queue.
 - No claim without a source. An unsourced claim found in the store is treated as unverified, no matter how often it has been repeated.
 - No private information beyond the audience named in the store header. If a note would embarrass or expose the owner outside the group that may read the store, it does not belong in the store.
 - No copying secrets into the store: no passwords, keys, codes, or financial account numbers, in whole or in part.
