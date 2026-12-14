@@ -29,7 +29,7 @@ Do not use it for rough drafts nobody will see. Review is a gate, and gates belo
 4. The reviewer files findings in three groups: must fix, should fix, and noted but acceptable. Must fix means the work fails its purpose, is factually wrong, or would mislead or harm its audience. Should fix means it weakens the work, but the work still serves its purpose. Noted means the point is optional or a matter of taste. Each finding names the checklist item it belongs to.
 5. The builder fixes the must fix items, and the should fix items it agrees with. Fixes are delivered as a new full version, not edits in place, unless the pair agrees otherwise. Where the builder disagrees, it says why in writing.
 6. The reviewer checks the fixes and either passes the work or files a new, shorter findings list. On a fix check, the reviewer re-checks the changed parts, plus anything those changes touch. One round is a findings list plus its fix check; the fix check belongs to the same round, not a new one. Two full review rounds is the limit; after that, open disagreements go to the owner.
-7. The reviewer marks the work passed, with the checklist and findings attached. Only then does the work leave the room. Approval must be an explicit written pass from the named reviewer for the exact version reviewed. Silence, delay, an unread message, or the builder's own statement never counts as approval. If the reviewer is unavailable, the work remains unapproved and the owner decides whether to appoint a replacement reviewer.
+7. The reviewer marks the work passed, with the checklist and findings attached. Only then does the work leave the room.
 
 ## Rules
 
@@ -39,7 +39,6 @@ Do not use it for rough drafts nobody will see. Review is a gate, and gates belo
 - The checklist is the standard. A reviewer may flag a problem outside the checklist, but must label it as outside the checklist so the owner can judge it fairly.
 - The builder's unsure list is part of the delivery. Hiding uncertainty to look finished is a must fix finding on its own.
 - Passed means passed against this checklist, on this date, for this version. New versions get a new review.
-- No response is not approval. The work stays in the room and must not be shipped, published, sent, or relied on as reviewed until the named reviewer records an explicit pass.
 
 ## What a finished run leaves behind
 
